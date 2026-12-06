@@ -1,4 +1,3 @@
-
 name: Build NOW GLIDE APK
 
 on:
@@ -28,18 +27,24 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Accept SDK licenses
         run: yes | sdkmanager --licenses || true
 
       - name: Install Android SDK
         run: |
-          sdkmanager "platforms;android-36.1" "build-tools;36.0.0"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Extract NOW GLIDE ZIP
         run: |
           mkdir -p project
           unzip -q now-glide-cloud-build.zip -d project
+
+      - name: Locate Android project
+        run: |
+          find project -maxdepth 4 \( -name settings.gradle -o -name settings.gradle.kts \) -print
 
       - name: Create debug signing key
         run: |
@@ -61,5 +66,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: NOW-GLIDE-APK
-          path: project/app/build/outputs/apk/debug/*.apk
+          path: project/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
