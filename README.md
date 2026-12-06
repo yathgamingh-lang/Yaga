@@ -1,2 +1,0 @@
-# Yaga
-AI BY NOWEMPIREOFF
