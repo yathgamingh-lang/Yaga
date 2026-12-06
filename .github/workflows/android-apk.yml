@@ -2,6 +2,9 @@ name: Build NOW GLIDE APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -58,7 +61,10 @@ jobs:
           mkdir -p project
           unzip -q "$archive" -d project
 
-          settings_file="$(find project -type f \\( -name 'settings.gradle.kts' -o -name 'settings.gradle' \\) -print -quit)"
+          settings_file="$(find project -type f -name 'settings.gradle.kts' -print -quit)"
+          if [[ -z "$settings_file" ]]; then
+            settings_file="$(find project -type f -name 'settings.gradle' -print -quit)"
+          fi
           if [[ -z "$settings_file" ]]; then
             echo "::error::Could not find settings.gradle(.kts) inside the uploaded ZIP."
             echo "ZIP contents:"
